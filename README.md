@@ -98,28 +98,28 @@ HFT-Nexus is a **comprehensive high-frequency trading simulation platform** desi
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                     Application Layer                       │
-│  (CompleteTradingSystem, Main, API Endpoints)              │
+│  (CompleteTradingSystem, Main, API Endpoints)               │
 ├─────────────────────────────────────────────────────────────┤
 │                      Business Logic                         │
-│  (Order Processing, Matching Engine, Risk Checks)          │
+│  (Order Processing, Matching Engine, Risk Checks)           │
 ├─────────────────────────────────────────────────────────────┤
 │                   Concurrency Framework                     │
-│  (Thread Pools, Async Pipelines, Lock Managers)           │
+│  (Thread Pools, Async Pipelines, Lock Managers)             │
 ├─────────────────────────────────────────────────────────────┤
 │                   Data Structures Layer                     │
-│  (Order Books, Queues, Atomic Counters, Lock-Free)        │
+│  (Order Books, Queues, Atomic Counters, Lock-Free)          │
 ├─────────────────────────────────────────────────────────────┤
 │                   Infrastructure Layer                      │
-│  (Monitoring, Metrics, Shutdown, Error Handling)           │
+│  (Monitoring, Metrics, Shutdown, Error Handling)            │
 └─────────────────────────────────────────────────────────────┘
 ```
 
 ### **Component Interaction Flow**
 
 ```
-Client Request
-     │
-     ▼
+            Client Request
+                  │
+                  ▼
 ┌─────────────────────────────────────────────┐
 │  CompleteTradingSystem                      │
 │  - Receives order submission                │
@@ -129,8 +129,8 @@ Client Request
                   ▼
 ┌─────────────────────────────────────────────┐
 │  OrderMatchingEngine                        │
-│  - Enqueues order (BlockingQueue)          │
-│  - Thread pool processes async             │
+│  - Enqueues order (BlockingQueue)           │
+│  - Thread pool processes async              │
 └─────────────────┬───────────────────────────┘
                   │
         ┌─────────┴──────────┐
@@ -516,9 +516,9 @@ ThreadPoolExecutor orderProcessor = new ThreadPoolExecutor(
 **Multi-Stage Processing Architecture:**
 
 ```
-Market Data Feed (External)
-         │
-         ▼
+    Market Data Feed (External)
+              │
+              ▼
 ┌──────────────────────────────────────────────┐
 │  Feed Handler (Producer)                     │
 │  - Receives ticks from exchange              │
@@ -799,9 +799,9 @@ Extreme (100 threads) 20000 ns      600 ns       33.3x
 #### **Order Processing Pipeline:**
 
 ```
-Order Submission
-      │
-      ▼
+        Order Submission
+              │
+              ▼
 ┌──────────────────────────────────────┐
 │ CompletableFuture.supplyAsync()      │
 │ - Validate order                     │
@@ -1804,15 +1804,15 @@ Practice:
                  ╱      ╲         ├── Full system integration
                 ╱────────╲        └── End-to-end flow
                ╱          ╲
-              ╱Integration╲      5 tests
-             ╱   Tests     ╲     ├── Component interaction
-            ╱──────────────╲    └── Multi-threading scenarios
-           ╱                ╲
-          ╱   Unit Tests     ╲   20+ tests
-         ╱                    ╲  ├── Individual methods
-        ╱──────────────────────╲ ├── Race condition detection
-       ╱                        ╲└── Thread safety verification
-      ╱__________________________╲
+              ╱Integration ╲      5 tests
+             ╱   Tests      ╲     ├── Component interaction
+            ╱────────────────╲    └── Multi-threading scenarios
+           ╱                  ╲
+          ╱   Unit Tests       ╲   20+ tests
+         ╱                      ╲  ├── Individual methods
+        ╱────────────────────────╲ ├── Race condition detection
+       ╱                          ╲└── Thread safety verification
+      ╱_____________________________╲
 ```
 
 ### **Concurrency Testing Patterns**
