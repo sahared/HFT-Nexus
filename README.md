@@ -1812,7 +1812,7 @@ Practice:
          ╱                      ╲  ├── Individual methods
         ╱────────────────────────╲ ├── Race condition detection
        ╱                          ╲└── Thread safety verification
-      ╱_____________________________╲
+      ╱____________________________╲
 ```
 
 ### **Concurrency Testing Patterns**
